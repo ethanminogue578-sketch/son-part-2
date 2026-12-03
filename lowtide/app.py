@@ -1,6 +1,12 @@
-from flask import Flask, render_template, request
-
+import sqlite3
+from flask import Flask, render_template, request, redirect, url_for
 app = Flask(__name__)
+DATABASE = "booking_database.db"
+ 
+def get_db():
+    connection = sqlite3.connect(DATABASE)
+    connection.row_factory = sqlite3.Row
+    return connection
 
 @app.route("/")
 def about():
@@ -10,14 +16,27 @@ def about():
 def booking():
     if request.method == "POST":
         full_name = request.form.get("full_name")
+        email = request.form.get("email")
         room = request.form.get("room")
-        date = request.form.get("date")
-        equipment1 = request.form.get("equipment1")
-        equipment2 = request.form.get("equipment2")
-        equipment3 = request.form.get("equipment3")
-        return render_template("confirm_booking.html", full_name=full_name, room=room, date=date, equipment1=equipment1, equipment2=equipment2, equipment3=equipment3)
 
+        connection = get_db()
+        connection.execute(
+        "INSERT INTO items (full_name, email, room, date) VALUES (?, ?, ?)",
+        (full_name, email, room),
+        )
+        connection.commit()
+        connection.close()
+
+        return redirect(url_for("confirm_booking"))
+    
     return render_template("bookings.html")
+ 
+@app.route("/confirm_booking")
+def items():
+    connection = get_db()
+    rows = connection.execute("SELECT * FROM bookings").fetchall()
+    connection.close()
+    return render_template("confirm_booking.html", items=rows)
 
 
 if __name__ == '__main__':

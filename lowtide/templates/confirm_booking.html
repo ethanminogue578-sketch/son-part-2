@@ -6,13 +6,26 @@
     <title>Document</title>
 </head>
 <body>
-    <div class="alert alert-success" role="alert">
-    {{ full_name }} has booked room {{ room }} at {{ date }}.
+<h1 class="mb-4">Lost property</h1>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th scope="col">Name</th>
+        <th scope="col">Email</th>
+        <th scope="col">Room</th>
+        <th scope="col">Description</th>
+      </tr>
+    </thead>
+    <tbody>
+    </tbody>
+  </table>
+  {% for item in booking_database %}
+  <tr>
+    <td>{{ item["name"] }}</td>
+    <td>{{ item["email"] }}</td>
+    <td>{{ item["description"] }}</td>
+    <td>{{ item["room"] }}</td>
+  </tr>
+{% endfor %}
 
-    Any equipment that needs to be given to the customer will be listed here:
-    {{equipment1}}
-    {{equipment2}}
-    {{equipment3}}
-    </div>
-</body>
 </html>

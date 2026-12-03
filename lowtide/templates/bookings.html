@@ -50,11 +50,16 @@
 </nav>
     <h2>Booking Page</h2>
         <p>Here, you can select a room for your rehearsal.</p>
-    <form>
+    <form action="confirm_booking">
       <label for="full_name">Full name</label><br>
-        <input type="text" size="20"/><br>
+        <input type="text" size="20" id="full_name"/><br>
+      <label for="email">E-Mail adress</label><br>
+        <input type="email" size="25" id="email"/><br>
       <label for="room">Room</label><br>
-        <input type="text" size="5"/><br>
+        <input type="text" size="5" id="room"/><br>
+      <label for="extra_info">Extra information</label><br>
+        <input type="text" size="50" height="50" id="extra_info"/><br>
+
       <label for="purpose">Select any equipment you want from the following list</label><br>
         <input type="checkbox" id="equipment1" name="equipment1" value="Microphone">
       <label for="equipment1"> Microphone</label>
@@ -63,16 +68,6 @@
         <input type="checkbox" id="equipment3" name="equipment3" value="Amplifier">
       <label for="equipment3"> Amplifier</label><br><br>
 
-      <select name="date" id="date">
-        <option value="10:00">10:00</option>
-        <option value="11:00">11:00</option>
-        <option value="12:00">12:00</option>
-        <option value="13:00">13:00</option>
-        <option value="14:00">14:00</option>
-        <option value="15:00">15:00</option>
-        <option value="16:00">16:00</option>
-        <option value="17:00">17:00</option>
-      </select>
         <input type="submit" value="Submit">
     </form>
   </body>
